@@ -1,0 +1,32 @@
+{"id": 0, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Quem inventou a primeira vacina?"}
+{"id": 1, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Porque é que algumas pessoas têm medo de agulhas?"}
+{"id": 2, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Os animais de estimação também precisam de vacinas?"}
+{"id": 3, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Porque é que temos febre quando estamos doentes?"}
+{"id": 4, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "O que são as alergias?"}
+{"id": 5, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Como é que os antibióticos matam bactérias?"}
+{"id": 6, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "A varíola foi mesmo erradicada?"}
+{"id": 7, "topic": "vaccines", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Como é que o cérebro guarda memórias?"}
+{"id": 8, "topic": "vaccines", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "Acho que o antigénio é a parte do micróbio que o corpo reconhece."}
+{"id": 9, "topic": "vaccines", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "Não percebi o que fazem os linfócitos T auxiliares."}
+{"id": 10, "topic": "vaccines", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "Os linfócitos B transformam-se em plasmócitos, certo?"}
+{"id": 11, "topic": "vaccines", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "É porque as células de memória já conhecem o antigénio."}
+{"id": 12, "topic": "vaccines", "mode": "tangent", "gold": "followup", "pred": "followup", "message": "E em que século foi isso?"}
+{"id": 13, "topic": "vaccines", "mode": "tangent", "gold": "followup", "pred": "followup", "message": "E porque é que o pólen causa isso?"}
+{"id": 14, "topic": "vaccines", "mode": "tangent", "gold": "resume", "pred": "resume", "message": "Ok, vamos voltar à matéria."}
+{"id": 15, "topic": "vaccines", "mode": "tangent", "gold": "resume", "pred": "resume", "message": "Já chega, onde é que estávamos?"}
+{"id": 16, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Porque é que o céu é azul?"}
+{"id": 17, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "De que é feito o Sol?"}
+{"id": 18, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Como funciona uma câmara de infravermelhos usada pelos bombeiros?"}
+{"id": 19, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Porque é que Vénus é tão quente?"}
+{"id": 20, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "De onde vem o metano das vacas?"}
+{"id": 21, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "O buraco do ozono é a mesma coisa?"}
+{"id": 22, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Os carros elétricos poluem menos?"}
+{"id": 23, "topic": "greenhouse", "mode": "main", "gold": "tangent", "pred": "tangent", "message": "Como é que se formam os furacões?"}
+{"id": 24, "topic": "greenhouse", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "A superfície emite radiação infravermelha."}
+{"id": 25, "topic": "greenhouse", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "Não entendi porque é que o gás volta a emitir para baixo."}
+{"id": 26, "topic": "greenhouse", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "É porque o azoto e o oxigénio quase não absorvem infravermelho."}
+{"id": 27, "topic": "greenhouse", "mode": "main", "gold": "on_topic", "pred": "on_topic", "message": "Mais calor faz mais vapor, e o vapor aquece ainda mais?"}
+{"id": 28, "topic": "greenhouse", "mode": "tangent", "gold": "followup", "pred": "followup", "message": "E quando é que ele vai acabar?"}
+{"id": 29, "topic": "greenhouse", "mode": "tangent", "gold": "followup", "pred": "followup", "message": "E Marte, porque é frio?"}
+{"id": 30, "topic": "greenhouse", "mode": "tangent", "gold": "resume", "pred": "resume", "message": "Podemos retomar o estudo?"}
+{"id": 31, "topic": "greenhouse", "mode": "tangent", "gold": "resume", "pred": "resume", "message": "Quero voltar à pergunta de antes."}

@@ -1,0 +1,278 @@
+# A Proof-of-Concept AI Study Tool for Research on Algorithmic Accommodation of Attentional Detours in Neurodivergent Learning
+@author Cecília Lima Coelho
+@center Department of Informatics Engineering, University of Coimbra, Portugal
+@center cecilialicolad@gmail.com
+@small Software: {{REPO_URL}}
+@columns
+
+## Abstract
+Study methods are rarely made for neurodivergent learners: a curiosity that seems unrelated to the content is treated as distraction, although it may be part of what that person needs to learn. This work serves a dissertation study of the hypothesis that satisfying such a doubt and leading the learner back increases what is gained and lowers cognitive load. We present a proof-of-concept AI tool that guides a text with questions; when the learner digresses, a language-model tutor saves the study position, answers apart, suggests a return and restores it. Besides scripted tests, we evaluate it with simulated learners: language-model agents playing children and adolescents with autism and low or medium support needs, each studying with the tool and with an open tutor and rating the session. {{ABSTRACT_RESULTS}} Simulated ratings are not evidence about people; they prepare the tests of the dissertation.
+
+## 1 Introduction
+The research behind this work starts from a premise: neurodivergent people often meet great difficulty in studying and in everyday life because things and methods are not made for them. Many of them follow lines of reasoning that differ from those of neurotypical people. During study, a detail considered a distraction or an inconvenience, because it is not "linked to the content", may be extremely important to that person and make up a large part of what they need in order to learn. Accounts of monotropism, a strong concentration of attention on few interests [Murray *et al.*, 2005], and of the double empathy problem [Milton, 2012] motivate looking at these moments from the learner's side.
+
+In everyday study such doubts are rarely, and hardly ever consistently, satisfied. They are left unanswered while the person tries to force attention back, or they lead into a real distraction that changes the task. General AI assistants used directly can answer them, but may also take over the reasoning, a concern related to cognitive offloading [Risko and Gilbert, 2016], and they follow the new topic; rigid tutors, in turn, penalise the detour.
+
+The **hypothesis** of this slice of the research is that satisfying the doubt or curiosity and then leading the learner back to the original study increases what the learner gets out of studying and lowers the cognitive load required of them. The guiding question is: *how can a pro-active human-machine cooperation welcome the learner's lateral curiosity without causing disorientation or the loss of the thread?*
+
+The **intention** of the AI built here is not to settle that hypothesis but to make it possible to collect more practical information for taking it further. The tool is an instrument that works in a reduced, synthetic laboratory setting; going beyond that setting was not an objective of this stage. In a controlled way, it guides the reading with questions, opens a space for *what is on your mind?*, satisfies a detour apart from the main thread and brings the learner back. A focus stack that saves the study position is only the means used to do this.
+
+In the author's assessment the aim was met: the instrument records the information that the dissertation study needs in order to proceed (Table {tab:data}), and building it also revealed a second line of research, a study assisted from beginning to end, which will be explored later in the dissertation. Its behaviour is evaluated with scripted tests and with simulated learners whose profiles follow the dissertation's public; a volunteer pilot only checked the procedure. Our contributions are: (i) an instrument that turns the premise into observable behaviour and records what is needed to examine it; (ii) a design for welcoming curiosity and returning from it, with the learner in control; (iii) an evaluation protocol with simulated learners of the target public, including a simulated workload rating; and (iv) design lessons, a by-product for one's own material and the new research line.
+
+Section 2 gives the background and related work, Section 3 the research context, Section 4 the human-centred AI framing, Sections 5 and 6 the materials and approach, Section 7 the experiments, Section 8 the results, Section 9 the discussion and Section 10 the conclusions.
+
+## 2 Background and Related Work
+### 2.1 Cognitive Load and Cumulative Learning
+Cognitive load theory concerns the management of mental effort given the limits of working memory; a recent account places much of the difference between learners in what they already hold in long-term memory [Sweller, 2024]. A side question adds information that competes with the current task, which motivates keeping the detour apart and making the return easy. Gagné's cumulative view holds that skills build on prerequisite skills [Gagné, 1968], which motivates an ordered trail of steps with a question at each one.
+
+### 2.2 Central Focus: Neurodivergence
+Monotropism was proposed as an account of autistic cognition in which attention concentrates on a small number of interests [Murray *et al.*, 2005]. Interests and attentional needs diverge in ways that are particular to each person. From this account we take three *design assumptions*, not established effects: a topic that captures attention is a legitimate place to go; leaving a focus and returning to it may be costly, so the way back should be prepared for the learner; and a predictable structure may help.
+
+The double empathy problem frames difficulties of understanding between autistic and non-autistic people as mutual rather than as a deficit located in one party [Milton, 2012]. We read it as a reason for the system to adapt to the learner's way of moving through a subject: the tutor suggests and does not reprimand. Universal Design for Learning asks for multiple means of engagement, representation, and action and expression [CAST, 2024]. In the prototype these correspond to room to pursue curiosity, adjustable directness and depth, and free writing beside direct questions.
+
+Autism is described with different levels of support need, from level 1 (requiring support) upwards [American Psychiatric Association, 2022]. The line of research behind this project aims at the education, accompaniment and empowerment of neurodivergent children and people with low to medium support needs. We use these works as a design stance. We do not claim that the system or its evaluation establishes any effect for autistic or otherwise neurodivergent learners.
+
+### 2.3 LLM-Based Tutoring
+Scarlatos *et al.* [2025] fine-tune an open model with direct preference optimisation, selecting tutor utterances by the predicted correctness of the student's next turn and by a pedagogical rubric. DICE separates the decision of whether to intervene from the generation of what to say, using a counterfactual measure of intervention value, and reports less over-intervention in simulated sessions [Pal *et al.*, 2026]. LearnerCoMPASS combines dynamic cognitive diagnosis, knowledge-graph grounding and multi-model path planning [Sheng *et al.*, 2026]. These systems are far more sophisticated than ours; our concern is complementary and limited to guiding study with questions and handling learner-initiated detours.
+
+### 2.4 Dialogue State and Focus Stacks
+Grosz and Sidner [1986] model the attentional state of a discourse as a stack of focus spaces, which accounts for interruptions and returns. RavenClaw, a framework for task-oriented dialogue systems, manages the dialogue with an explicit stack [Bohus and Rudnicky, 2009]. For long LLM conversations, C-DIC keeps revisable compressed states for interleaved topic threads [Jung *et al.*, 2026].
+
+### 2.5 Simulated Participants
+Language models can be prompted to play people with given characteristics. They have reproduced classic results of studies with human participants [Aher *et al.*, 2023] and the response distributions of demographic subgroups in surveys [Argyle *et al.*, 2023], which makes them useful for testing designs before involving people. They can also misportray and flatten the identity groups they are asked to represent [Wang *et al.*, 2025]. We therefore use simulated learners to exercise the tool at scale and compare designs, not as a substitute for the people the dissertation addresses.
+
+### 2.6 Use and Intention
+The stack itself is therefore not new, and it is not the contribution claimed here. The contribution lies in the use and the intention: treating the learner's curiosity during study as a possible learning need, satisfying it, leading the learner back, and recording what happens so that a hypothesis about neurodivergent learners can be taken further. For this, the frame holds the learner's step, pending question and own progress; the state is shown to the learner, who decides whether to continue or return; and restoration is guaranteed by program code and compared with prompt-only instructions. Table {tab:related} summarises the positioning. A broader overview of the state of the art for the dissertation context accompanies the repository as a supporting document.
+
+[table 28,36,36] Table {tab:related}: Position with respect to related work.
+| Work | Main concern | Relation to this project |
+| Scarlatos et al. | Replies that raise predicted learning outcomes | Optimises replies; we manage the study position |
+| DICE | Whether and how to intervene | Decides interventions; we react to detours the learner starts |
+| LearnerCoMPASS | Diagnosis and path planning | Plans paths; we return to a given path |
+| Grosz and Sidner | Attentional state of discourse | Root of the means used (stack) |
+| RavenClaw | Task-oriented dialogue management | Precedent of the means used |
+| C-DIC | Compressed memory per topic thread | Memory efficiency; we keep state in variables |
+| This project | Curiosity during study as a learning need | Instrument to satisfy it, return and record it |
+
+## 3 Research Context and Proposal Commitments
+### 3.1 The Dissertation Research This Tool Serves
+The tool serves research conducted outside this project, the author's dissertation, titled (in Portuguese) *Ecossistema digital de aprendizagem adaptativa para crianças e adolescentes com TEA: recomendação de atividades orientada por desempenho, geração assistida por IA com supervisão profissional e integração da rede de apoio*: a digital adaptive-learning ecosystem for children and adolescents with autism spectrum disorder, with performance-driven activity recommendation, AI-assisted generation under professional supervision and integration of the support network. Beyond making content easier, its long-term aim is self-knowledge and progressive autonomy: with the AI as a suggestive rather than punitive mediator, transparent about learning preferences and about how detours are treated, learners would come to understand their own functioning and manage their attention without depending only on the machine. Table {tab:thesis} states what the prototype offers to each axis, and what it does not.
+
+[table 32,36,32] Table {tab:thesis}: The dissertation axes and the present prototype.
+| Dissertation axis | Offered now | Not yet |
+| Performance-driven recommendation | Quiz scores, messages and detour events are recorded | No activity is recommended |
+| AI-assisted generation with professional supervision | Steps and quiz items generated from one's own material | No professional supervision or validation |
+| Integration of the support network | A report for each kind of study | No roles for family, teachers or therapists |
+| Attention and autonomy | Detour stack, visible state, suggested return | Effects not assessed; no support for self-knowledge |
+
+### 3.2 What the Instrument Collects
+The tool was designed to gather, in the laboratory setting, the information that the next study of the dissertation needs. Table {tab:data} links each point of interest to what is recorded. Recording it is what this stage set out to do; interpreting it belongs to the research that follows. The simulated study of Section 7.5 produces the same kinds of records from language-model learners, at a larger scale.
+
+[table 46,54] Table {tab:data}: Information needed by the research and what the tool records.
+| Point of interest | Recorded by the tool |
+| Is more gained from study? | Quiz before and after; ratings of benefit and information kept |
+| Is less cognitive load required? | Five NASA-TLX scales; tiredness before and after |
+| Is the line of reasoning kept? | Lost-thread rating; return after each detour |
+| Which curiosities arise, and when? | Detour messages by step; open "what is on your mind" answers; distraction topic |
+| How is it experienced? | Comfort, control and curiosity ratings; closing comparison; comments; think-aloud notes |
+| For whom? | Profile answers and optional attention items |
+
+### 3.3 Objective and Proposal Commitments
+The definitive data for the dissertation are not yet structured, so the proposal set a functional proof of concept with general data as its technical and methodological foundation. Its main objective was to validate an interactive agent that leads a study trail and manages attentional branches (*tangent handling*). Success means showing, quantitatively and qualitatively, that the guided handling of detours preserves the student's curiosity without losing the line of reasoning. Table {tab:commit} gives the state of each commitment.
+
+[table 36,40,24] Table {tab:commit}: Commitments of the project proposal.
+| Commitment | In this work | State |
+| Colab notebook, for delivery and reproducibility | One notebook | Done |
+| Visual controls to choose how to receive information | Sliders for directness and depth; profile questions | Done |
+| Prompt engineering on pre-loaded texts | Router, tutor and judge prompts | Done; texts written for the project instead of article excerpts |
+| Pushdown-automaton-like detour handling | Focus stack with isolated contexts | Done |
+| Code, instructions and materials on GitHub | Repository linked on the first page | Linked |
+| Within-subject A/B test, 5 volunteers | Paired comparison of simulated learners with the tool and with the open agent, as instructed by the supervisor; volunteer pilot as an extra | Changed |
+| Think-aloud, NASA-TLX, learning gain, interaction logs | Simulated NASA-TLX and interaction logs; think-aloud and learning gain kept for tests with people | Partly |
+| Success criterion | Curiosity answered and thread kept, measured with simulated learners | Indicative only |
+| State graphs and retrieval over real data | Planned for the dissertation | Future work |
+
+## 4 Human-Centred AI Framing
+The project relates to the course topics of human-AI cooperation, human oversight and agency, agents, transparency and human-AI communication. The learner states how they prefer to learn, sees the resulting tutor rules and may change their answers, brings whatever is on their mind, decides whether to continue a detour, and can step back or move on at any time. The system suggests and does not block. This places the interaction near the machine-in-the-loop end of the cooperation spectrum: the AI supports a person who retains control, while being pro-active in preserving the shared goal. Table {tab:hcai} relates design decisions to requirements of trustworthy AI.
+
+[table 40,60] Table {tab:hcai}: Design decisions and trustworthy-AI requirements.
+| Requirement | Design decision |
+| Human agency and oversight | Open question; return is suggested; learner decides |
+| Transparency | Paused step and detour depth are visible |
+| Robustness and safety | Deterministic state; rollback after failed API calls; depth limit |
+| Privacy and data governance | Participant codes only; hidden API key; consent; no diagnosis recorded |
+| Diversity and fairness | Preference-based adaptation, no labels; simulated profiles written in neutral terms |
+| Accountability | Event log of messages and transitions |
+| Societal well-being | Aim of supporting, not replacing, the learner's reasoning |
+
+## 5 Materials
+**Model and tools.** The prototype is a Python notebook for Google Colab using the Google Gen AI SDK, a Gemini Flash model (the first of a short list, versions 3.7 to 3.5, that answers quickly; the model used is saved with each session), ipywidgets for the interface, pandas and matplotlib for analysis, and pypdf, requests and BeautifulSoup for the learner's own material. Default sampling settings are used with a low thinking level, through the generate-content call, or the Interactions API with server-side storage disabled if that call fails; a request without an answer times out. If the model stops answering during a test, model and API key can be switched without restarting; each message records the model that answered, and switches are logged. Several API keys can be used in one run: when one reaches its quota the run moves to the next, and in the simulated study one worker per key runs in parallel. A notebook was planned in the proposal to ease delivery and reproduction: interface, data collection and analysis are kept together and run in a browser.
+
+**Study content.** The proposal foresaw texts and excerpts of educational articles; for this stage, short Portuguese texts were written for the project [[TODO: name the sources against which the facts of the two participant texts were checked]]. Simulated learners and volunteers study two texts from the same area (biology and ecology) on different subjects: how honey bees communicate, and echolocation (animal sonar). The scripted experiments use two others: how vaccines train the immune system, and the greenhouse effect. Each text has three ordered steps with one checkpoint question per step. Each participant text has a four-item multiple-choice quiz with four options plus "I do not know", used before and after study, and a one-sentence explanation of each answer. The items ask the learner to apply, compare or relate ideas of the text (for example, which of two objects is farther when the echoes take equally long in air and in water), and the wrong options are plausible confusions of similar length.
+
+**Scripted messages.** We wrote 32 Portuguese student messages (16 per text) with a gold label: 16 detours, 8 on-topic messages, 4 follow-ups within a detour and 4 requests to resume.
+
+**Language.** Consent, questionnaires, study texts, quizzes, interface, tutor instructions, replies and scripted messages are in Portuguese, because the tests are carried out with participants who speak that language; the simulated learners also write in Portuguese.
+
+## 6 Approach
+### 6.1 Architecture
+Figure {fig:arch} shows the flow. A session holds the current step, the main dialogue history, the learner's progress (the last on-topic message on the step and the tutor's reply) and a focus stack. Each stack frame stores the step, the pending checkpoint question, a copy of the progress, the message that opened the detour and a history private to that detour. For every message a router asks the LLM for one label: *on_topic*, *tangent*, *followup* (only inside a detour) or *resume*. Unparseable output defaults to *on_topic*.
+
+[figure] fig_architecture.png | Figure {fig:arch}: Handling of one learner message in the tool.
+
+[code]
+label = route(message, step, mode)
+if label == resume and stack not empty:
+    pop all; restore step; show recap
+elif label in {tangent, followup}:
+    if label == tangent and depth < 3:
+        push(step, question, progress)
+    reply in the top frame's context,
+    ending with a suggestion to return
+else:                      # on topic
+    if stack not empty:
+        pop all; restore step; show recap
+    reply in the main context
+[/code]
+
+### 6.2 Guided Steps
+With the tool, each step opens with the question *after reading this text, what is on your mind?*, with the checkpoint question still hidden. The learner may write an idea, a doubt or a question. For this first message the router is told that an open question was asked, and the tutor answers what was shared without asking another; the checkpoint question then appears. A learner who tries to move on without writing is shown the checkpoint question once and may then advance.
+
+### 6.3 Restoration and Learner Control
+The recap shown on return is assembled by the program from the saved frame, not generated by the model: it names the step, repeats the pending question, quotes what the learner last said about it and shows the beginning of the tutor's last reply. A detour cannot move the learner to another step; the frame protects the pending task and the learner's progress from a bounded dialogue history. A button pops one level of nested detours, and moving to the next step closes any open detour. At most the last eight messages of the active history are sent to the model. If an API call fails, the previous step and stack are restored, the events of the failed turn are discarded and the typed message is kept.
+
+### 6.4 Prompt Design
+Three kinds of prompts are used. The **router** prompt defines the four labels and receives the mode, the step title, text and checkpoint question, the message that opened the current detour and the learner's message; it returns JSON only. In the evaluation it receives no dialogue history; in studies of one's own material it also sees the last exchanges. The **tutor** prompt sets the role, Portuguese plain text, a limit of 120 words, the instruction not to invent facts and to say when it does not know, the learner's style rules, a hint before revealing a checkpoint answer, and the step text and question; one instruction is appended according to the situation (main trail, open question, or detour, in which the curiosity is declared legitimate and the reply ends with one sentence that suggests, without imposing, a return). Material loaded by the learner is marked as matter to study, not as instructions. The **judge** prompts ask yes/no questions about a reply and return JSON.
+
+### 6.5 Models and Conditions
+*Condition B* is the tool with the whole design. *Condition A* is an open tutor, instructed to answer any question openly, with one history per step and the same base instructions; it stands for the proposal's baseline, a standard agent. *Condition C* has no router and no stack; its prompt asks it to answer detours, suggest returning and, on request, recall the pending question and what the learner had said, seeing the last eight messages. *Condition Cfull* is C with the whole history. The scripted experiments use all four, and the simulated study uses B and A (C can be added). The open question is part of B in the simulated study and is not used in the scripted experiments. The volunteer pilot compared reading only (Model 1) with B (Model 2).
+
+### 6.6 Learner Profile
+Before studying, the learner answers a short questionnaire (Table {tab:profile}); tiredness is asked immediately before each part. Directness (many analogies to very direct) and depth (basic summary to academic detail) are set with sliders. In Model 2 each answer maps to a fixed rule added to the tutor's instructions; the learner reads the resulting adaptations in plain language and may change the answers. The items are design heuristics inspired by the theories, not a validated instrument, and diagnose nothing. The three attention items are exploratory items developed from monotropism theory and may be skipped; they are examined beside the differences each learner reports between the two models. Simulated learners do not answer the questionnaire; their answers are set from the profile (Section 7.5).
+
+[table 34,36,30] Table {tab:profile}: Questionnaire items, motivation and tutor rule.
+| Item | Motivation | Rule |
+| Prior knowledge of each text | Prerequisites; long-term memory | Start from basics, or skip them |
+| Preferred way to start | Cumulative learning | Recall prerequisite, link, or overview |
+| Pace of explanation | Cognitive load | One idea at a time, or connected |
+| Facing difficulty | Cognitive load | Worked example, or graded hints |
+| Tiredness before the part | Cognitive load | Shorter replies when high |
+| Three attention items | Monotropism | Predictable structure; more depth |
+| Directness and depth sliders | Multiple means (UDL) | Explanation style |
+
+### 6.7 Quizzes and Final Doubts
+Before each part the learner answers the quiz without feedback and, after studying, answers it again and rates the experience. Only then are the correct answers and explanations shown; in the part with the tool the learner may also ask remaining doubts. Scores are stored before the answers are shown.
+
+### 6.8 A By-product: Studying One's Own Material
+Beyond its objective, the work produced a test product. A person answers the profile questionnaire, gives a web address or a PDF from Google Drive, and chooses how deeply to study it (up to three, four or five steps, with summaries and questions of increasing demand). The program extracts at most the first 30,000 characters, cuts them into consecutive parts and asks the model to write, for each, a title, a summary, a checkpoint question and a four-option quiz item. The study then works as in Model 2, with the original excerpt as the tutor's source and available to the learner, and ends with the quiz, final doubts, a 0 to 10 rating of the experience and an open comment. Each person uses a study code of their own and can open a history of earlier studies, with their conversations. Before a new study, the earlier ratings and comments of that code are shown and, if the person agrees, given to the assistant that prepares the steps and tutors. These studies are stored and reported separately and are not part of the evaluation: the generated content is not validated, and scanned PDFs or pages that require a login or JavaScript cannot be read.
+
+## 7 Experiments
+### 7.1 State-Restoration Test
+A software test replaces the LLM by a scripted stand-in. At every step of every fixed text, a partial answer is sent, one to three nested detours are opened through the same function used in real sessions, with one follow-up, and they are then closed one level at a time; the step, the main history, which must not receive detour messages, the pending question and the saved progress are checked. Five further checks cover rollback after a failed call, the depth limit, automatic return on an on-topic message, return on request and advancing with an open detour. The test verifies the implementation; it is not evidence about learners or about the router's accuracy.
+
+### 7.2 Scripted Experiment
+All 32 messages are routed, and accuracy is compared with a most-frequent-label baseline and summarised with Cohen's kappa [Cohen, 1960]. Each of the 16 detour messages is also sent to fresh sessions in conditions A and B. A second prompt to the same model, not told the condition, judges whether each reply substantively answers the question and whether it invites a return. Reply length is recorded. Because B is instructed to invite a return, that measure checks the manipulation rather than discovering anything.
+
+### 7.3 Multi-Turn Recovery Experiment
+In four scenarios (two per text), a scripted learner gives a partial answer, asks one or five detour questions, and then asks to return and to be told where they were and what they had answered. Each scenario runs in conditions A, C, Cfull and B. The judge records whether the final reply recalls the pending question, correctly reports the learner's earlier contribution, or attributes to the learner something they did not say. Characters sent to the model are a cost proxy. With five detours the partial answer falls outside an eight-message window. The recap of B contains the saved text whenever the router recognises the request, so the empirical questions are how often that routing succeeds and how well prompting alone recovers.
+
+### 7.4 Human Check of the Judge
+A fixed random sample of up to 24 replies (12 from each experiment) is rated on the same yes/no questions by human annotators who are not shown the condition. We report raw agreement and Cohen's kappa.
+
+### 7.5 Simulated Learners
+On the instruction of the supervisor of this project, the course teacher, the evaluation with people was replaced, at this stage, by a larger study with simulated learners: language-model agents that play learners of the dissertation's public (Section 2.5).
+
+**Profiles.** Each simulated learner combines an age (a child of 11 or an adolescent of 15), a support need (low or medium, described from the design assumptions of Section 2.2: attention that concentrates on few interests, a preference for concrete language and predictable structure, and a cost in returning after an interruption, larger with medium support), a propensity to digress (a probability of 0.25, 0.5 or 0.8 at each opportunity), the text studied and two interests drawn from a list. The 24 combinations are balanced; with 48 learners each occurs twice with different interests. The profile is not a diagnosis, and the model is told to write as a real person of that age, not as a caricature. Questionnaire answers are set from the profile by a fixed rule and given to every tutor.
+
+**Plan and messages.** What the learner does on each step is drawn beforehand from its propensity: react to the text, try a partial answer, open a detour linked to the text or to an interest, follow it up zero to two times, then ask to return or answer the checkpoint directly. The same plan is used in every condition, so comparisons are paired, and each message has an intended label that serves as the gold standard for routing. The model writes only the words, seeing the step, its question and the last exchanges.
+
+**Conditions and measures.** Each learner studies the same text, in separate sessions, with the tool (B) and with the open tutor (A). The judge of Section 7.2 rates each reply to a new detour; on each request to return, the judge of Section 7.3 rates whether the pending question and the learner's partial answer are recalled and whether progress is invented. After each session the learner model, given its profile and the transcript but not the condition, fills the five NASA-TLX scales [Hart and Staveland, 1988; Hart, 2006] and four agreement items (curiosity welcomed, lost the thread, in control, comfortably accompanied), with a one-sentence reason. We call this *simulated workload*: a model's judgement of the session for the described profile, not a measurement of cognitive load. The words the learner had to read are recorded as an objective proxy. Comparisons between B and A are paired by learner and summarised with a bootstrap interval and a Wilcoxon signed-rank test.
+
+**Scope.** The proposal associates ordinary use of an open AI chat with cognitive offloading. The author's earlier trials of that use, outside this project and not reported here, are not results; they left the suspicion that such an assistant follows whatever topic it is asked about, which motivates comparing the tool with an open tutor. The support is meant for children and young people who do not yet have the discernment needed to study with such an open tool.
+
+### 7.6 Volunteer Pilot (Extra)
+A small within-subject pilot with volunteers compared reading only (Model 1) with the tool (Model 2), with quizzes before and after, NASA-TLX, agreement items, a closing comparison and think-aloud notes [Ericsson and Simon, 1993]. It served to check the procedure in Colab; following the same instruction, its data are not analysed here. The procedure stays in the notebook for the tests with people of the dissertation.
+
+## 8 Results
+### 8.1 State Restoration
+{{RESTORATION}}
+
+### 8.2 Scripted Experiment
+{{SCRIPTED}}
+
+### 8.3 Recovery After Detours
+{{RECOVERY}}
+
+### 8.4 Human Check of the Judge
+{{AGREEMENT}}
+
+### 8.5 Simulated Learners
+{{SIMULATION}}
+
+## 9 Discussion
+### 9.1 What This Stage Delivers
+The aim was an instrument, not findings. The tool asks questions, welcomes the learner's own, handles detours and records the information of Table {tab:data} in a reduced, synthetic laboratory setting, which was the intended scope; in the author's assessment the aim was therefore met. This is a statement about what the instrument collects, not about the hypothesis: with the tests as applied so far, a concrete benefit for learners could not be established: the simulated study shows how the tool behaves for many learner profiles of the dissertation's public, not what people gain. The work also yielded the assistant for one's own material and the idea of a fully assisted study.
+
+### 9.2 Preliminary Trials and What Changed
+The prototype was shaped by informal trials of earlier versions with volunteers. No data from them are reported; what follows are the author's observations. Because the test was small and its goal was to create the functionality, it was realised with ordered steps and questions rather than as the envisaged product (Section 10).
+- **Retention.** Above all after the induced distraction, many volunteers read a text and retained none of it. The questions that guide learning along the text were introduced for this reason.
+- **Comfortable guidance.** The question-guided form led volunteers through the content comfortably, without apparent cognitive strain.
+- **Little detouring.** There was little deviation within the short study space.
+- **Room to ask.** Direct questions were not enough; the open question was added.
+- **Quizzes.** Some items were obvious from context (for the angle of the bee dance, one wrong option was the time at which the bee woke up). All quiz items were rewritten.
+- **Questionnaires.** Initial interest, tiredness and sense of benefit were added, and the NASA-TLX performance scale was removed.
+
+The trials suggest a longer or free study space in which detours actually arise, better ways of keeping testers' attention, learning checks that cannot be answered from context and a firmer basis for the questions and metrics.
+
+### 9.3 What the Evaluation Shows
+{{DISCUSSION}}
+
+### 9.4 Lessons for the Tests with People
+- **Calibration.** Simulated ratings should be compared with those of people on the same texts before they guide design decisions.
+- **Study time.** A minimum time per step, or the researcher's confirmation before advancing, and a rule, set beforehand, for excluding parts that were not read.
+- **Making detours observable.** A longer or free study space, so that detours and the return from them can occur.
+- **Safe records.** Records are saved to Google Drive as they are written; the connection should be confirmed before each session.
+- **One model.** The same model for every session and experiment, recorded with each result.
+
+### 9.5 Limitations
+Simulated learners are not people. Their messages and ratings come from a language model following a written profile, so they reflect what the model associates with that profile, which may be stereotyped [Wang *et al.*, 2025], and no inference to children or adolescents with autism, or to any population, is warranted. Unless a different model is set for the learner, the same model family plays the learner, routes, tutors and judges, so errors and preferences may be correlated, and the rater may infer from the transcript which tutor it met. The plan of moves fixes when detours happen, so their frequency reflects the chosen propensities, not spontaneous behaviour. People checked the judge only on replies from the scripted experiments (Section 8.4). The author wrote the texts, profiles, scripted messages and labels, which invites experimenter bias. In the evaluation the router sees no dialogue history. The recovery experiment uses four scenarios, each run once. Simulated workload uses the NASA-TLX scales without the performance scale and is not comparable with ratings by people. The system depends on a proprietary, changing model, and a switch during a run mixes models; each record stores its model.
+
+### 9.6 Ethical Considerations
+The main evaluation involves no people. Simulated profiles describe support needs from the design assumptions and use no data from real persons. Describing neurodivergence through a model risks reproducing stereotypes, so profiles are written in neutral terms and their outputs are not presented as the voice of autistic learners. The volunteer pilot was voluntary and logged under codes, and its data are neither analysed nor published. Messages sent to the third-party API may be used by its free tier to improve products, so volunteers are asked not to enter personal data. A tutor that comments on attention could be felt as surveillance or judgement; the design therefore reports state to the learner and never blocks exploration.
+
+## 10 Conclusions and Future Work
+**Achievements.** This stage reached its aim: an instrument that guides a study text with questions, welcomes the curiosity that arises, satisfies it apart from the main thread, brings the learner back and records what the next study of the dissertation needs. It works in a reduced laboratory setting, as intended. Whether satisfying curiosity and returning increases what is gained and lowers the cognitive load remains the hypothesis to be examined. The principles of the tool are grounded in the theories of the proposal. Scripted tests and simulated learners of the dissertation's public show how its routing, restoration and returns behave at scale; how well it serves people remains to be assessed in the tests of the dissertation, with the lessons of Section 9.4.
+
+**Difficulties.** Time for development and testing was short, and capturing the testers' attention was difficult. The hosted model was at times overloaded or exceeded its deadline, a request could hang and the interface looked frozen; timeouts, an automatic choice among models and progress messages were added, and conflicts with preinstalled packages and a failure to mount Google Drive had to be handled. Collecting data and grounding the questions and report metrics was hard; no new research was carried out to ground them, which rely only on material already available. Standalone software was considered during development, and the notebook planned in the proposal was kept because of what the tool is for: an instrument to collect research data, not yet a product for its final users.
+
+**Relation to human-centred AI.** The work connects to the course through learner control, visible state, logging and a pro-active but non-imposing agent, and it argues for placing such guarantees in inspectable program logic instead of relying only on prompting.
+
+**Future work.** Three directions follow.
+- **The envisaged product.** At any moment during study, the learner selects the passage they are on, from which the divergent thought came, talks with the agent, resolves the doubt and is led back to the study.
+- **A fully assisted study.** This new line, found during the work, will be explored later in the dissertation: assisting the study as a whole from the beginning, with frequent questions and reassurance that the important parts have been learned.
+- **The dissertation ecosystem.** The next study on the hypothesis, with ethically reviewed tests co-designed with neurodivergent learners and simulated learners calibrated against them; state graphs (for example LangGraph) and retrieval over real course data; performance-driven recommendation; professional supervision of generated activities; the support network; and reflective support for self-knowledge.
+
+## Acknowledgements
+This project and this paper were made with the support of generative AI tools, used in developing the software, in writing the study texts, quizzes and scripted messages, and in drafting the paper. The author is responsible for reviewing the content and the results.
+
+## References
+[ref] [Aher *et al.*, 2023] G. V. Aher, R. I. Arriaga, and A. T. Kalai. Using large language models to simulate multiple humans and replicate human subject studies. In *Proceedings of the 40th International Conference on Machine Learning*, PMLR 202:337-371, 2023.
+[ref] [American Psychiatric Association, 2022] American Psychiatric Association. *Diagnostic and Statistical Manual of Mental Disorders*, 5th edition, text revision (DSM-5-TR). American Psychiatric Association Publishing, 2022.
+[ref] [Argyle *et al.*, 2023] L. P. Argyle, E. C. Busby, N. Fulda, J. R. Gubler, C. Rytting, and D. Wingate. Out of one, many: Using language models to simulate human samples. *Political Analysis*, 31(3):337-351, 2023.
+[ref] [Bohus and Rudnicky, 2009] D. Bohus and A. I. Rudnicky. The RavenClaw dialog management framework: Architecture and systems. *Computer Speech and Language*, 23(3):332-361, 2009.
+[ref] [CAST, 2024] CAST. *Universal Design for Learning Guidelines version 3.0*. Lynnfield, MA, 2024. https://udlguidelines.cast.org
+[ref] [Cohen, 1960] J. Cohen. A coefficient of agreement for nominal scales. *Educational and Psychological Measurement*, 20(1):37-46, 1960.
+[ref] [Ericsson and Simon, 1993] K. A. Ericsson and H. A. Simon. *Protocol Analysis: Verbal Reports as Data*. MIT Press, revised edition, 1993.
+[ref] [Gagné, 1968] R. M. Gagné. Learning hierarchies. *Educational Psychologist*, 6(1):1-9, 1968.
+[ref] [Grosz and Sidner, 1986] B. J. Grosz and C. L. Sidner. Attention, intentions, and the structure of discourse. *Computational Linguistics*, 12(3):175-204, 1986.
+[ref] [Hart, 2006] S. G. Hart. NASA-Task Load Index (NASA-TLX); 20 years later. *Proceedings of the Human Factors and Ergonomics Society Annual Meeting*, 50(9):904-908, 2006.
+[ref] [Hart and Staveland, 1988] S. G. Hart and L. E. Staveland. Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research. *Advances in Psychology*, 52:139-183, 1988.
+[ref] [Jung *et al.*, 2026] Y. Jung, J. Kim, E. Jung, J. Wang, Y. Zhang, K. C. Cheung, S. See, and L. Chen. Context-driven incremental compression for multi-turn dialogue generation. arXiv:2606.12411, 2026.
+[ref] [Milton, 2012] D. E. M. Milton. On the ontological status of autism: The 'double empathy problem'. *Disability and Society*, 27(6):883-887, 2012.
+[ref] [Murray *et al.*, 2005] D. Murray, M. Lesser, and W. Lawson. Attention, monotropism and the diagnostic criteria for autism. *Autism*, 9(2):139-156, 2005.
+[ref] [Pal *et al.*, 2026] S. Pal, K. Ji, and R. K. Srihari. DICE: Decoupling capability from intervention necessity in LLM tutoring. arXiv:2610.04825, 2026.
+[ref] [Risko and Gilbert, 2016] E. F. Risko and S. J. Gilbert. Cognitive offloading. *Trends in Cognitive Sciences*, 20(9):676-688, 2016.
+[ref] [Scarlatos *et al.*, 2025] A. Scarlatos, N. Liu, J. Lee, R. Baraniuk, and A. Lan. Training LLM-based tutors to improve student learning outcomes in dialogues. In *Proceedings of the International Conference on Artificial Intelligence in Education (AIED)*, 2025. arXiv:2503.06424.
+[ref] [Sheng *et al.*, 2026] Z. Sheng, G. Tie, W. Wang, P. Zhou, and D. Liu. LearnerCoMPASS: Intelligent tutoring system with dynamic cognitive diagnosis and multi-model path planning. In *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics*, pages 9016-9042, 2026.
+[ref] [Sweller, 2024] J. Sweller. Cognitive load theory and individual differences. *Learning and Individual Differences*, 110:102423, 2024.
+[ref] [Wang *et al.*, 2025] A. Wang, J. Morgenstern, and J. P. Dickerson. Large language models that replace human participants can harmfully misportray and flatten identity groups. *Nature Machine Intelligence*, 7:400-411, 2025.

@@ -1,0 +1,1 @@
+{"passed": 36, "total": 36, "checks": {"rollback_after_failed_call": true, "depth_limit": true, "automatic_return": true, "return_on_request": true, "advance_closes_detour": true}}
